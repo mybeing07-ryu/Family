@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어머니 무릎 수술 노트</title>
+<meta name="claude:search" content="어머니 양쪽 무릎 인공관절 수술을 가족이 함께 관리하는 탭형 대시보드. 요약, 일정, 비용과 병실, 준비 체크, 보험 11건, 병원 질문, 기록을 나눠 본다. 할 일을 체크하고 보험 상태, 받은 금액, 답변 메모를 저장한다. 크림색 바탕에 테라코타색 강조. 수술 준비 노트, 보험 청구 관리표.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#FAF9F5,#1b1714);--head:light-dark(#F3EADC,#29211b);--ink:light-dark(#141413,#f3ede4);--mut:light-dark(#5E5D59,#bfb3a6);--acc:light-dark(#A5502F,#e39a78);--tint:light-dark(#F6E9E0,#3a271e);--line:light-dark(#dedbd3,#453a32);--soft:light-dark(#ebe8e1,#322a24);--card:light-dark(#fff,#241d19);--ok:light-dark(#4d6b3c,#a9c795);--wait:light-dark(#8a6414,#dfb96a)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-family:"Noto Serif KR","AppleMyungjo",serif;font-weight:600}
+h2{font-size:clamp(23px,4vw,29px);line-height:1.3;margin-bottom:18px}h3{font-size:18px;margin:34px 0 10px}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut);font-size:15px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7d3a20,#A5502F 55%,#bd7650);color:#fff}
+.top .in{display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px;font-weight:500}
+.top b{font-weight:700}#upd{margin-left:auto;padding:3px 11px;border:1px solid #ffffff66;border-radius:20px;font-size:13px;white-space:nowrap}
+.hero{background:var(--head);padding-block:34px 0}
+h1{font-size:clamp(32px,6.5vw,48px);line-height:1.18;margin-bottom:12px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:26px}
+.kpi div{padding:18px 14px 22px 0}.kpi div+div{border-left:1px solid var(--line);padding-left:16px}
+.kpi span{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.kpi b{display:block;font-size:clamp(25px,4.4vw,34px);line-height:1.25;font-weight:800;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;color:var(--mut);display:block}
+@media(max-width:640px){.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(3){border-left:0;padding-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--line)}}
+.tabs{position:sticky;top:48px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;gap:5px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.tabs button{flex:none;min-height:46px;border:0;border-bottom:3px solid transparent;border-radius:9px 9px 0 0;padding:0 15px;background:var(--soft);font-size:15px;font-weight:700;color:var(--mut)}
+.tabs button i{font-style:normal;font-size:13px;font-weight:500;margin-left:5px}
+.tabs [aria-selected=true]{background:var(--tint);color:var(--acc);border-color:var(--acc)}
+main{padding-block:34px 60px}
+.lab{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.lab::before{content:"";width:26px;height:2px;background:var(--acc)}
+</style>
+<div class="top"><div class="in"><b>평촌서울나우병원</b><span>무릎 수술</span><span id="upd">업데이트 2026 Dec 23</span></div></div>
+<header class="hero"><div class="in">
+<h1>어머니 무릎 수술 노트</h1>
+<p class="mut">양쪽 무릎 인공관절 수술의 일정, 비용, 준비, 보험을 한곳에 모았습니다. 체크와 메모는 바로 저장됩니다. <span id="save" role="status" style="color:var(--acc);font-weight:700">이 기기에 저장</span></p>
+<div class="kpi">
+<div><span id="k1l">입원까지</span><b id="k1">1/27</b><small id="k1s">1월 27일(수) 오전 11시</small></div>
+<div><span>예상 병원비</span><b>1,266만 원</b><small>이상, 비급여 추가 가능</small></div>
+<div><span id="k3l">예상 보험금</span><b id="k3">160만~200만</b><small id="k3s">우체국 2건, 확인 전</small></div>
+<div><span>남은 일</span><b id="k4"></b><small id="k4s"></small></div>
+</div></div></header>
+<nav class="tabs"><div class="in" role="tablist" id="tabs"></div></nav>
+<main class="in">
+
+<style>
+.next{background:var(--tint);border-radius:12px;padding:18px 20px;margin-bottom:28px}.next h3{margin:0 0 8px;color:var(--acc)}
+.next li{padding:6px 0;display:flex;gap:10px}.next li::before{content:"";flex:none;width:12px;height:2px;margin-top:13px;background:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cal span{font-size:13px;color:var(--mut)}
+.cal div{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:74px;padding:7px 2px;font-weight:700;line-height:1.3}
+.cal small{display:block;font-size:13px;font-weight:500;margin-top:4px}
+.cal .in1{background:var(--head)}.cal .op{background:#A5502F;color:#fff;border-color:#A5502F}.cal .off{border:0;background:none}
+.fix{border:2px solid var(--acc);border-radius:12px;padding:16px 18px;margin-top:22px}.fix b{color:var(--acc);font-size:18px}
+</style>
+<section id="p-home" role="tabpanel">
+<p class="lab">요약</p><h2>1월 28일 오른쪽, 2월 4일 왼쪽을 수술합니다</h2>
+<div class="next"><h3>지금 가장 먼저 할 일</h3><ul id="first"></ul></div>
+<div class="cal" role="img" aria-label="1월 27일 입원, 28일 오른쪽 수술, 2월 4일 왼쪽 수술, 7일 설날, 9일 보험 서류 신청, 10일 퇴원 예정">
+<span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+<div class="off"></div><div class="off"></div><div class="in1">1/27<small>입원·검사</small></div><div class="op">28<small>오른쪽 수술</small></div><div>29</div><div>30</div><div>31</div>
+<div>2/1</div><div>2</div><div>3</div><div class="op">4<small>왼쪽 수술</small></div><div>5</div><div>6</div><div>7<small>설날</small></div>
+<div>8</div><div class="in1">9<small>서류 신청</small></div><div class="in1">10<small>퇴원 예정</small></div>
+</div>
+<div class="fix"><b>수술 전날 밤 12시부터 금식</b><p>물, 사탕, 껌, 담배도 안 됩니다. 물 한 모금만 마셔도 수술이 취소될 수 있습니다.</p></div>
+<h3>병원 연락처</h3>
+<p>상담실 문자 <a href="tel:01067313599">010-6731-3599</a><br>대표·상담실 <a href="tel:15882012">1588-2012</a> (내선 2→3)<br>경기도 안양시 동안구 시민대로 372 · 집도의 김준배 원장</p>
+</section>
+
+<style>
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 24px 24px}.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl .past::before{background:var(--mut);border-color:var(--mut)}.tl .now::before{background:var(--acc)}
+.tl time{font-size:14px;font-weight:700;color:var(--acc)}.tl .past time{color:var(--mut)}
+.tl b{display:block;font-size:17px}.tl em{font-style:normal;font-size:13px;font-weight:700;margin-left:8px;color:var(--bg);background:var(--acc);border-radius:20px;padding:1px 9px}
+.tb{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.tb th{font-size:13px;color:var(--mut);text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+.tb td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}.tb td:first-child{font-weight:700}
+.tb .n{text-align:right;white-space:nowrap;font-weight:700;padding-right:0}
+.tb tfoot td{background:var(--tint);color:var(--acc);font-weight:800;border-bottom:0;padding-left:10px;padding-right:10px}
+</style>
+<section id="p-plan" role="tabpanel" hidden>
+<p class="lab">일정</p><h2>입원부터 회복까지</h2><ol class="tl" id="tl"></ol>
+<h3>입원 중 하루 일정</h3>
+<table class="tb"><thead><tr><th>날</th><th>내용</th><th>식사</th></tr></thead><tbody>
+<tr><td>1/28 수술 당일</td><td>오른쪽 수술, 보조기 착용(워커 또는 목발)</td><td>죽·일반식</td></tr>
+<tr><td>1/29부터</td><td>처치와 재활치료</td><td>일반식</td></tr>
+<tr><td>2/4 수술 당일</td><td>왼쪽 수술, 보조기 착용(워커 또는 목발)</td><td>죽·일반식</td></tr>
+<tr><td>2/5부터</td><td>처치와 재활치료</td><td>일반식</td></tr></tbody></table>
+<p class="mut" style="margin-top:12px">수술은 1시간, 마취와 회복까지 2시간 정도입니다. 수술 후 1~2일째부터 걷고, 보조기와 워커는 한 달 정도 씁니다.</p>
+</section>
+
+<style>
+.bar{margin:14px 0}.bar p{display:flex;justify-content:space-between;gap:12px}.bar b{white-space:nowrap}.bar i{display:block;height:16px;border-radius:4px;background:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}
+.two>div{border-top:2px solid var(--acc);padding-top:12px}.two h3{margin:0 0 6px}.dot li{padding:7px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="p-cost" role="tabpanel" hidden>
+<p class="lab">비용·병실</p><h2>예상 병원비는 1,266만 원 이상입니다</h2>
+<div class="bar"><p><span>양쪽 수술 (검사비·입원비 포함)</span><b>1,050만 원</b></p><i style="width:100%"></i></div>
+<div class="bar"><p><span>양쪽 MRI (한쪽 58만 원)</span><b>116만 원</b></p><i style="width:11%"></i></div>
+<div class="bar"><p><span>재활 10회 이상 (1회 10만 원 전후)</span><b>100만 원 이상</b></p><i style="width:9.5%"></i></div>
+<p class="mut">일반병동 4인실 기준입니다. 건강보험이 안 되는 약품과 치료 재료가 추가될 수 있습니다. 12월 23일 외래 진료비 21,100원은 냈습니다.</p>
+<h3 style="font-size:20px">병실은 둘 중에 고릅니다</h3>
+<div class="two"><div><h3>4층 간호·간병 통합병동</h3><ul class="dot"><li>4인실 하루 3만 원 (5층보다 2주에 약 7만 원 더 듦)</li><li>보호자 상주 불가, 면회는 휴게실에서만</li><li>의료진 한 명이 10여 명을 돌봄. 세심한 간병과 심부름은 안 됨</li><li>80세 이상, 치매 등 밀착 간병이 필요하면 입실 불가</li></ul></div>
+<div><h3>5층 일반병동</h3><ul class="dot"><li>4인실 하루 2만 5천 원</li><li>보호자나 개인 간병인이 반드시 상주</li><li>보호자 교대 가능, 보호자 침대 있음</li><li>보호자용 이불은 준비</li></ul></div></div>
+<p style="margin-top:16px"><b>예약은 안 됩니다.</b> 입원 수속 때 말하지만, 원하는 병실에 못 들어갈 수도 있습니다.</p>
+</section>
+
+<style>
+.ck li{border-bottom:1px solid var(--line)}
+.ck label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px;padding:12px 0;cursor:pointer;min-height:48px}
+input[type=checkbox]{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--acc);border-radius:6px;display:grid;place-items:center;background:var(--card);cursor:pointer}
+input[type=checkbox]:checked{background:var(--acc)}input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.done>label>span,.done .qt{color:var(--mut)}.ck small{display:block;font-size:14px;color:var(--mut)}
+</style>
+<section id="p-prep" role="tabpanel" hidden>
+<p class="lab">준비</p><h2>체크하면서 준비하세요</h2><div id="prep"></div>
+<h3>보험 서류 발급</h3>
+<table class="tb"><thead><tr><th>서류</th><th>참고</th><th class="n">비용</th></tr></thead><tbody>
+<tr><td>진단서</td><td>병명코드 기재, 수술확인서를 대신함. 어머니 본인만 발급</td><td class="n">20,000원</td></tr>
+<tr><td>입·퇴원 확인서</td><td>병명코드 없음</td><td class="n">3,000원</td></tr>
+<tr><td>진료비 세부내역서, 영수증</td><td>실손 청구용. 영수증은 계산할 때 받음</td><td class="n">무료</td></tr>
+<tr><td>소견서</td><td>보험사가 요구할 때</td><td class="n">10,000원</td></tr></tbody></table>
+<p class="mut" style="margin-top:12px">진단서 외 서류를 가족이 받으려면 동의서, 가족관계증명서, 환자 신분증 사본, 방문자 신분증이 필요합니다.</p>
+</section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.flt button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:14px;font-weight:700}
+.flt [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.pol{border-top:2px solid var(--ink)}
+.pol li{display:grid;grid-template-columns:minmax(0,1fr) 150px 130px;gap:6px 18px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
+.pol b{font-size:17px}.pol p{font-size:15px;color:var(--mut)}.pol .est{color:var(--acc);font-weight:700}
+.pol label{font-size:13px;color:var(--mut);font-weight:700}
+.pol select,.pol input,.log input,textarea{display:block;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink);font-weight:400}
+@media(max-width:640px){.pol li{grid-template-columns:1fr 1fr}.pol li>div:first-child{grid-column:1/-1}}
+</style>
+<section id="p-ins" role="tabpanel" hidden>
+<p class="lab">보험</p><h2>11건 중 우체국 2건이 유력하고, 실손 확인이 가장 급합니다</h2>
+<div class="flt" id="flt" role="group" aria-label="상태로 골라 보기"></div>
+<ul class="pol" id="pol"></ul>
+<p id="none" class="mut" hidden style="padding:16px 0">이 상태의 보험이 없습니다.</p>
+<p style="padding-top:14px"><b>받은 보험금 합계 <span id="got" style="color:var(--acc)">0</span>만 원</b></p>
+<h3>우체국 예상 금액</h3>
+<table class="tb"><thead><tr><th>보험</th><th>입원 14박 15일</th><th>수술 2회</th><th class="n">합계</th></tr></thead><tbody>
+<tr><td>올커버건강</td><td>30만</td><td>60만~100만</td><td class="n">90만~130만</td></tr>
+<tr><td>하이로정기</td><td>10만</td><td>60만</td><td class="n">70만</td></tr></tbody>
+<tfoot><tr><td colspan="3">합계</td><td class="n">160만~200만</td></tr></tfoot></table>
+<p class="mut" style="margin-top:12px">인터넷 자료로 무릎 인공관절을 1~5종 상품은 2종, 1~3종 상품은 1종 또는 2종으로 본 예상입니다. 수술이 한 번만 인정되면 100만~120만 원으로 줄어듭니다. 우체국 확인이 필요합니다.</p>
+<h3>입원 기간에 걸린 조건</h3><ul class="dot"><li><b>하이로:</b> 10일 이상 계속 입원해야 10만 원. 20일 이상이면 30만 원</li><li><b>올커버:</b> 하루 2만 원, 입·퇴원일을 모두 센 15일로 계산. 장기입원 급여는 31일 이상부터라 해당 없음</li><li><b>퇴원일이 바뀌면:</b> 올커버는 하루에 2만 원씩 달라지고, 서류 신청 마감도 퇴원 24시간 전으로 바뀜</li></ul>
+<h3>전화해서 물어볼 것</h3><div id="insq"></div>
+<p class="mut" style="margin-top:14px">확인하기 전에는 기존 보험을 해지하거나 전환하지 마세요. 올커버와 에버리치는 2031년 6월 만기에 낸 보험료를 돌려받습니다.</p>
+</section>
+
+<style>
+.qs li{border-bottom:1px solid var(--line);padding:12px 0}.qs .r{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px}
+.qs label{cursor:pointer}.qt{font-weight:500}.qs .why{font-size:14px;color:var(--mut)}.qs textarea{margin-top:8px;min-height:46px;resize:vertical;field-sizing:content}
+.qs .hot .qt{color:var(--acc);font-weight:700}
+details{margin-top:28px}summary{min-height:48px;padding:11px 16px;background:var(--head);border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+<section id="p-ask" role="tabpanel" hidden>
+<p class="lab">병원에 물어볼 것</p><h2>답을 들으면 적고 체크하세요</h2>
+<ul class="qs" id="qs"></ul>
+<details><summary>이미 확인한 답 보기</summary><table class="tb" style="margin-top:14px"><tbody id="ans"></tbody></table></details>
+</section>
+
+<style>
+.log form{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:8px;margin-bottom:20px}
+.log form button{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700}
+@media(max-width:640px){.log form{grid-template-columns:1fr}}
+.lg li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lg time{color:var(--acc);font-weight:700;font-size:15px}.lg button{border:0;background:none;color:var(--mut);font-size:14px;min-height:32px}
+.dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dl dt{color:var(--mut)}.dl dd{font-weight:500}
+</style>
+<section id="p-log" role="tabpanel" hidden class="log">
+<p class="lab">기록</p><h2>새 소식은 여기에 남기세요</h2>
+<form id="lf"><input type="date" id="ld" aria-label="날짜" required><input id="lt" aria-label="내용" placeholder="예: 우체국 통화, 2회 모두 지급된다고 함" required maxlength="500"><button>추가</button></form>
+<ul class="lg" id="lg"></ul>
+<h3>어머니 건강 상태</h3>
+<dl class="dl"><div><dt>무릎</dt><dd>통증과 다리 변형이 심함</dd></div><div><dt>최근 주사</dt><dd>2026년 12월 10일 한쪽 무릎 PRP 주사</dd></div><div><dt>없는 질환</dt><dd>고혈압, 당뇨, 심장·신장 질환</dd></div><div><dt>드시는 약</dt><dd>고지혈증약 하루 한 알, 관절약</dd></div><div><dt>골밀도</dt><dd>경계 수준(6월 검사). 골다공증약을 약 4개월 드시고 지금은 중단</dd></div><div><dt>과거 수술</dt><dd>무릎 뒤쪽 혹 제거</dd></div><div><dt>운동</dt><dd>매일 아쿠아로빅과 수영</dd></div></dl>
+<h3>자료 출처</h3><p class="mut">12월 23일 상담 녹음 2건, 병원 안내지, 진료 체크리스트, 보험 조회 화면을 정리했습니다. 병실료와 일부 상담 내용은 녹음을 자동으로 옮긴 것이라 다를 수 있습니다.</p>
+</section>
+</main>
+
+<script>
+{
+/* ===== 내용 데이터: 갱신할 때 여기를 고칩니다 ===== */
+const UPDATED="2026-12-23"; // 내용을 고친 날짜
+const TABS=[["home","요약"],["plan","일정"],["cost","비용·병실"],["prep","준비"],["ins","보험"],["ask","질문"],["log","기록"]];
+const PLAN=[["2026-12-10","12월 10일","무릎 PRP 주사","대전에서 한쪽 무릎에 맞음"],["2026-12-23","12월 23일(수)","외래 진료와 수술 상담","수술 날짜 결정"],["2027-01-27","1월 27일(수)","입원, 수술 전 검사","10시 50분까지 도착, 1층 원무과. 밤 12시부터 금식"],["2027-01-28","1월 28일(목) 오전","오른쪽 수술","전날 검사에 이상이 없을 때 진행"],["2027-02-04","2월 4일(목) 오전","왼쪽 수술","전날 금식 시간은 병원에 확인"],["2027-02-07","2월 7일(일)","설날","연휴 재활 여부 확인 필요"],["2027-02-09","2월 9일(화)","보험 서류 신청 마감","퇴원 24시간 전까지 병동 간호사에게 신청"],["2027-02-10","2월 10일(수)","퇴원 예정","14박 15일 입원. 경과에 따라 늦어질 수 있음"],["2027-03-04","3월 초","보조기·워커 사용 종료 예상","왼쪽 수술 후 한 달 기준"],["2027-03-12","3월 12일(금)","현대해상 실손 보험기간 종료","갱신 내용 확인"]];
+const PREP=[["지금",[["t1","처방전 사진 문자로 보내기","고지혈증약·관절약 → 010-6731-3599"],["t2","6월 골밀도 결과지 찾아 사진 보내기","같은 번호로. 서울에서 검사한 병원 확인"],["t3","현대해상에 실손 피보험자 확인","044-850-1961"],["t4","우체국에 수술 분류와 지급 횟수 확인","대전둔산우체국"],["t5","병실 정하기","4층 통합 또는 5층 일반"],["t6","보험사별 필요한 서류 목록 만들기",""]]],
+["입원 가방",[["b1","드시던 약과 처방전","고지혈증약 2~3주분"],["b2","여권 사진이나 영문 이름","인공관절 정보 카드용"],["b3","신고 벗기 편하고 미끄럽지 않은 운동화",""],["b4","세면도구, 수건, 휴지, 속옷, 마스크",""],["b5","보호자용 이불","5층 일반병동일 때"]]],
+["입원 당일",[["d1","아침 식사하고 출발","입원하는 날 아침은 금식 아님"],["d2","매니큐어 지우고 반지·장신구 빼기","귀중품은 집에 두기"],["d3","원하는 병실 말하기","1층 원무과"],["d4","밤 12시부터 금식 확인","물도 안 됨"]]],
+["퇴원 전",[["e1","보험 서류 신청","2월 9일까지 병동에"],["e2","다음 외래와 실밥 제거 날짜 받기",""],["e3","집에서 할 재활 운동 배우기","연계 재활병원은 따로 없음"]]]];
+const ST=["최우선","확인 필요","청구 준비","청구 완료","지급 완료","해당 없음"];
+const POL=[["p1","현대해상 실손의료비","최우선","","피보험자가 어머니인지 먼저 확인. 비급여 MRI·도수 특약 여부도 확인"],["p2","우체국 올커버건강","청구 준비","90만~130만 원 예상","입원 하루 2만 원. 수술 1종 30만, 2종 50만, 3종 300만 원"],["p3","우체국 하이로정기","청구 준비","약 70만 원 예상","입원 10일 이상 10만 원. 수술 2종 30만, 3종 50만 원"],["p4","현대해상 행복을다모은","확인 필요","","피보험자, 수술·입원 특약"],["p5","현대해상 행복가득생활보장","확인 필요","","피보험자, 수술·입원 특약"],["p6","KB 간편건강","확인 필요","","피보험자, 수술 특약, 감액 조건"],["p7","미래에셋 마이닥터","확인 필요","","어머니가 피보험자. 수술·입원 급여금"],["p8","농협 큰사랑암","확인 필요","","휴면 상태. 휴면보험금이 있는지 문의"],["p9","농협 큰사랑건강","확인 필요","","휴면 상태. 휴면보험금이 있는지 문의"],["p10","우체국 에버리치상해","해당 없음","","재해로 인한 입원·수술만 보장"],["p11","우체국 안전벨트","해당 없음","","교통재해만 보장"]];
+const INSQ=[["현대해상 044-850-1961",[["i1","피보험자가 누구인가요?"],["i2","양쪽 인공관절 수술이 보장되나요? 일주일 간격이면 각각 나오나요?"],["i3","비급여 MRI와 도수치료 특약이 있나요?"],["i4","청구에 필요한 서류는 무엇인가요?"]]],["현대해상·KB·미래에셋 공통",[["i9","질병 입원일당이 있나요? 첫날부터 나오나요, 4일째부터 나오나요?"]]],["우체국 (대전둔산우체국)",[["i5","무릎 인공관절 치환술은 올커버와 하이로에서 각각 몇 종인가요?"],["i6","1/28과 2/4 수술이 각각 지급되나요?"],["i10","입원일은 입원한 날과 퇴원한 날을 모두 세나요?"],["i11","중간에 외박하거나 병원을 옮겨도 계속 입원으로 인정되나요?"],["i7","진단서에 꼭 들어가야 할 내용이 있나요?"]]],["병원",[["i8","1회 10만 원인 재활이 도수치료인가요? 급여인가요, 비급여인가요?"]]]];
+const ASK=[["q1","12월 10일에 맞은 PRP 주사를 집도의에게 알렸나요?","녹음에서는 이 이야기가 들리지 않았습니다. 감염 위험이나 수술 날짜에 영향이 있는지 확인",1],["q2","골다공증약 복용과 중단을 집도의에게 알렸나요?","약 이름과 마지막 복용일도 함께",1],["q3","왼쪽 수술 전날(2/3) 밤 12시부터도 금식하나요?","",1],["q4","왼쪽도 이번에 함께 수술해야 하나요?","왼쪽은 많이 안 아프다는 말이 있었음"],["q5","양쪽 관절염은 각각 몇 단계이고, 전치환술인가요?",""],["q6","혈전, 감염, 출혈, 섬망은 어떻게 예방하나요?",""],["q7","마취 방법과 수술 후 통증 관리는 어떻게 하나요?",""],["q8","주말과 설 연휴에도 재활과 진료가 진행되나요?",""],["q9","퇴원 후 대전까지 차로 이동해도 되나요?",""],["q10","외래와 실밥 제거는 언제인가요? 대전에서 재활해도 되나요?",""],["q11","퇴원 후 이상 증상이 있으면 어디로 연락하나요?",""],["q12","수영과 아쿠아로빅은 언제 다시 할 수 있나요?",""],["q13","워커, 압박스타킹 등 따로 살 물품이 있나요?",""]];
+const ANS=[["수술 간격","일주일. 오른쪽 먼저, 왼쪽 나중"],["집도의","김준배 원장"],["입원 기간","약 2주"],["걷는 시기","수술 후 1~2일째, 이때 재활 시작"],["재활","입원 중 10회 이상. 퇴원 후에는 배운 운동을 집에서"],["골밀도 검사","보통 1년에 한 번이라 6월 결과지를 보내면 됨"],["고지혈증약","입원 중에도 복용, 약을 가져가기"],["인공관절 카드","공항 검색용 이미지 파일을 병원에서 제공"],["주차","당일 3시간 무료, 초과하면 유료"]];
+const HIST=[["2026-12-23","퇴원 예정일을 2월 10일로 정하고 보험 조건 반영"],["2026-12-23","외래 진료, 수술 날짜 결정 (1/28, 2/4)"],["2026-12-23","가입 보험 11건 확인, 우체국 2건 유력"],["2026-12-10","한쪽 무릎 PRP 주사"]];
+/* ===== 여기부터 동작 코드 ===== */
+const $=i=>document.getElementById(i),KEY="knee-hub-v1";let S={},col=null,synced=false,flt="전체";
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const get=i=>S[i]||{},IDS=[],TASK=PREP.flatMap(g=>g[1].map(x=>x[0])),QID=[...INSQ.flatMap(g=>g[1].map(x=>x[0])),...ASK.map(x=>x[0])];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=()=>ymd(new Date);
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" id="t-${k}" data-k="${k}" aria-controls="p-${k}">${t}<i id="n-${k}"></i></button>`).join("");
+$("prep").innerHTML=PREP.map(([t,a])=>`<h3>${t}</h3><ul class="ck">${a.map(([i,x,m])=>`<li id="li-${i}"><label><input type="checkbox" id="${i}"><span>${x}${m?`<small>${m}</small>`:""}</span></label></li>`).join("")}</ul>`).join("");
+const qrow=([i,q,w,h])=>`<li id="li-${i}" class="${h?"hot":""}"><div class="r ${h?"hot":""}"><input type="checkbox" id="${i}"><div><label for="${i}" class="qt">${q}</label>${w?`<p class="why">${w}</p>`:""}<textarea id="tx-${i}" rows="1" placeholder="답변 메모" aria-label="답변 메모"></textarea></div></div></li>`;
+$("qs").innerHTML=ASK.map(qrow).join("");
+$("insq").innerHTML=INSQ.map(([t,a])=>`<p style="font-weight:700;margin-top:18px">${t}</p><ul class="qs">${a.map(qrow).join("")}</ul>`).join("");
+$("ans").innerHTML=ANS.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+$("pol").innerHTML=POL.map(([i,n,,e,m])=>`<li id="li-${i}"><div><b>${n}</b>${e?`<p class="est">${e}</p>`:""}<p>${m}</p></div><label>상태<select id="${i}">${ST.map(s=>`<option>${s}</option>`).join("")}</select></label><label>받은 금액(만 원)<input id="am-${i}" inputmode="decimal" placeholder="0"></label></li>`).join("");
+$("flt").innerHTML=["전체",...ST].map(s=>`<button data-f="${s}">${s} <span></span></button>`).join("");
+{const t=today(),n=PLAN.findIndex(p=>p[0]>=t);$("tl").innerHTML=PLAN.map((p,i)=>`<li class="${p[0]<t?"past":i===n?"now":""}"><time>${p[1]}</time>${i===n?`<em>${p[0]===t?"오늘":"다음"}</em>`:""}<b>${p[2]}</b><span class="mut">${p[3]}</span></li>`).join("");
+const ev=[["2027-01-27","입원까지","1월 27일(수) 오전 11시"],["2027-01-28","오른쪽 수술까지","1월 28일(목) 오전"],["2027-02-04","왼쪽 수술까지","2월 4일(목) 오전"],["2027-02-10","퇴원까지","2월 10일(수) 예정"]].find(e=>e[0]>=t);
+if(ev){const d=Math.round((Date.parse(ev[0])-Date.parse(t))/864e5);$("k1l").textContent=ev[1];$("k1").textContent=d?d+"일":"오늘";$("k1s").textContent=ev[2]}else{$("k1l").textContent="일정";$("k1").textContent="퇴원 후";$("k1s").textContent="회복과 보험 청구"}}
+const pst=p=>ST.includes(get(p[0]).st)?get(p[0]).st:p[2],num=v=>{const n=parseFloat(String(v||"").replace(/,/g,""));return n>0?n:0};
+const put=(el,v)=>{if(document.activeElement!==el&&el.value!==v)el.value=v};
+function logs(){const a=[...HIST.map(h=>({d:h[0],x:h[1]})),...Object.keys(S).filter(k=>k.startsWith("log-")&&!S[k].del).map(k=>({id:k,d:String(S[k].date||""),x:String(S[k].note||"")}))].sort((p,q)=>q.d.localeCompare(p.d)||(q.id||"").localeCompare(p.id||""));
+  $("lg").replaceChildren(...a.map(o=>{const li=document.createElement("li"),t=document.createElement("time"),s=document.createElement("span");t.textContent=o.d.slice(2).replace(/-/g,".");s.textContent=o.x;li.append(t,s);if(o.id){const b=document.createElement("button");b.textContent="삭제";b.dataset.del=o.id;li.append(b)}return li}))}
+function paint(){
+  [...TASK,...QID].forEach(i=>{const s=get(i);$(i).checked=!!s.done;$("li-"+i).classList.toggle("done",!!s.done);const t=$("tx-"+i);if(t)put(t,s.note||"")});
+  let sum=0,c={};POL.forEach(p=>{const s=pst(p);put($(p[0]),s);put($("am-"+p[0]),get(p[0]).amt||"");sum+=num(get(p[0]).amt);c[s]=(c[s]||0)+1;$("li-"+p[0]).hidden=flt!=="전체"&&flt!==s});
+  const lu=Math.max(0,...Object.values(S).map(x=>+x.t||0)),ld=lu?ymd(new Date(lu)):"";$("upd").textContent="업데이트 "+(ld>UPDATED?ld:UPDATED).replace(/-(\d+)-(\d+)/,(_,m,d)=>" "+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]+" "+ +d);
+  $("none").hidden=flt==="전체"||!!c[flt];
+  document.querySelectorAll("#flt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.f===flt);b.lastChild.textContent=b.dataset.f==="전체"?POL.length:c[b.dataset.f]||0});
+  const m=Math.round(sum*10)/10;$("got").textContent=m.toLocaleString();
+  $("k3l").textContent=m?"받은 보험금":"예상 보험금";$("k3").textContent=m?m.toLocaleString()+"만 원":"160만~200만";$("k3s").textContent=m?"우체국 예상 160만~200만 원":"우체국 2건, 확인 전";
+  const lt=TASK.filter(i=>!get(i).done).length,la=ASK.filter(q=>!get(q[0]).done).length,li=INSQ.flatMap(g=>g[1]).filter(q=>!get(q[0]).done).length;
+  $("k4").textContent=lt+la+li+"개";$("k4s").textContent=`준비 ${lt}, 질문 ${la}, 보험 ${li}`;$("n-prep").textContent=lt||"";$("n-ask").textContent=la||"";$("n-ins").textContent=POL.length+"건";
+  const f=[...ASK.filter(q=>q[3]&&!get(q[0]).done).slice(0,2).map(q=>q[1]),...PREP.flatMap(g=>g[1]).filter(x=>!get(x[0]).done).slice(0,3).map(x=>x[1])];
+  $("first").innerHTML=f.length?f.map(x=>`<li>${x}</li>`).join(""):"<li>모두 끝냈습니다.</li>";logs()}
+const say=t=>$("save").textContent=t,local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const busy={},again={},tm={};
+async function push(i){if(!col||!synced)return;if(busy[i]){again[i]=1;return}busy[i]=1;
+  try{await col.doc(i).set({...get(i)});say("저장됨")}catch(e){say("이 기기에만 저장됨")}
+  busy[i]=0;if(again[i]){again[i]=0;push(i)}}
+function change(i,o,w){S[i]={...get(i),...o,t:Date.now()};if(!local()&&!col)say("저장할 수 없음");clearTimeout(tm[i]);tm[i]=setTimeout(()=>push(i),w||0);paint()}
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="checkbox")change(t.id,{done:t.checked});else if(t.tagName==="SELECT")change(t.id,{st:t.value})});
+document.addEventListener("input",e=>{const t=e.target;if(t.id.startsWith("tx-"))change(t.id.slice(3),{note:t.value},700);else if(t.id.startsWith("am-"))change(t.id.slice(3),{amt:t.value},700)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k)show(b.dataset.k,1);else if(b.dataset.f){flt=b.dataset.f;paint()}else if(b.dataset.del)change(b.dataset.del,{del:true})});
+$("ld").value=today();
+$("lf").addEventListener("submit",e=>{e.preventDefault();const x=$("lt").value.trim();if(!x)return;change("log-"+Date.now(),{date:$("ld").value||today(),note:x});$("lt").value="";$("ld").value=today()});
+let cur="home";
+function show(k,go){if(!TABS.some(t=>t[0]===k))k="home";cur=k;TABS.forEach(([x])=>{$("p-"+x).hidden=x!==k;$("t-"+x).setAttribute("aria-selected",x===k)});
+  if(go){try{history.replaceState(null,"","#"+k)}catch(e){}const n=document.querySelector(".tabs"),y=document.querySelector(".hero").offsetHeight;if(scrollY>y)scrollTo(0,y);const b=$("t-"+k),r=n.firstElementChild;r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2}}
+$("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=TABS.findIndex(t=>t[0]===cur),k=TABS[(i+d+TABS.length)%TABS.length][0];show(k,1);$("t-"+k).focus()});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));paint();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur,x:$("lt").value}));hot?.ready?.(d=>{if(d?.cur)show(d.cur);if(d?.x)$("lt").value=d.x});
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;col=db.collection("items");
+  col.onSnapshot(sn=>{const seen={};sn.docs.forEach(d=>{const r=d.data();seen[d.id]=r.t||0;if((r.t||0)>(get(d.id).t||0))S[d.id]={...r}});local();paint();
+    if(!synced&&!sn.metadata?.fromCache){synced=true;say("저장됨");Object.keys(S).forEach(i=>{if((get(i).t||0)>(seen[i]||0))push(i)})}},()=>{col=null;say("이 기기에만 저장됨")})}catch(e){col=null}})();
+}
+</script>
+</body></html>
