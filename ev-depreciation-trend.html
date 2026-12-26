@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>EV Depreciation Trend</title>
+<meta name="claude:search" content="제네시스 G80 전기차와 기아 EV9의 중고 시세와 감가율을 차량별 탭으로 보여주는 한국어 대시보드. 2026년 12월 엔카 매물을 바탕으로 연차별 하락 폭, 주행거리 영향, 2027년 말과 2028년 초 예상 시세를 카드와 추이 그래프로 확인한다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#eae8e1,#1c1b18);--card:light-dark(#f9f8f4,#272621);--sub:light-dark(#ebe9e3,#34322c);--ink:light-dark(#2b2a26,#efede6);--mut:light-dark(#66635b,#b0aca1);--line:light-dark(#dedbd2,#3d3b34);--red:light-dark(#a5675d,#d08d82);--redt:light-dark(#8d463c,#e5a499);--redb:light-dark(#ecdfd9,#46302b);--grn:light-dark(#7f9886,#8fae98);--ind:light-dark(#6a7291,#9aa3c7);--indb:light-dark(#f0eff5,#2b2c36)}
+:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+main{max-width:1180px;margin:auto;padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;margin:0 0 8px;text-wrap:balance}h2{font-size:19px;margin:0;line-height:1.35}p{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.m{color:var(--mut);font-size:14px}.big{font-weight:700;font-size:clamp(34px,5vw,46px);line-height:1.1}.u{font-size:17px;font-weight:400;color:var(--mut)}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+button{font:500 15px/1 inherit;font-family:inherit;border:0;background:none;color:var(--mut);min-height:44px;padding:0 15px;border-radius:22px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}button:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+.tabs{display:inline-flex;flex-wrap:wrap;background:var(--sub);border-radius:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>.cars{display:flex;gap:26px;border-bottom:1px solid var(--line)}.cars button{font-size:19px;font-weight:600;border-radius:0;padding:0 2px;min-height:50px;border-bottom:3px solid transparent}.cars button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--red)}</style>
+<style>.head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.head .cars{flex:1;border:0}#mode{flex:none;background:var(--sub);font-size:14px;min-height:44px;padding:0 13px}@media(max-width:480px){.cars{gap:16px}.cars button{font-size:16px}}</style>
+<div class="head"><div class="cars" id="cars" role="group" aria-label="차량"></div><button type="button" id="mode">어둡게</button></div>
+<header><h1 id="h1"></h1><p class="m" id="sub"></p></header>
+<div class="top"><span class="m" style="align-self:center"><span id="pick"></span></span><div class="tabs" id="tabs" role="group" aria-label="연식"></div></div>
+<style>.k{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px}.k h2{font-size:16px}.k .card{display:flex;flex-direction:column;gap:10px}
+.ring{display:flex;align-items:center;gap:14px}.ring svg{width:66px;flex:none}.ring b{font-size:28px;line-height:1.1}.bar{height:9px;display:flex;gap:3px}.bar i{border-radius:5px}
+@media(max-width:900px){.k{grid-template-columns:1fr 1fr}}@media(max-width:480px){.k{gap:10px}.k .card{padding:16px}.k .card:first-child{grid-column:1/-1}.k .card:last-child{grid-column:1/-1}}</style>
+<section class="k" id="k"></section>
+<style>.tr svg,.sc svg{width:100%;display:block;overflow:visible}.pill{background:var(--redb);color:var(--redt);font-size:14px;padding:6px 14px;border-radius:18px}.pill b{font-weight:700}
+.tr{position:relative}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;line-height:1.45;padding:7px 11px;border-radius:10px;opacity:0;white-space:nowrap;transform:translate(-50%,-115%)}
+text{font-family:inherit;fill:var(--mut);font-size:13px}text.v{fill:var(--ink);font-weight:700;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.key span::before{content:"";display:inline-block;width:18px;margin-right:7px;vertical-align:4px;border-top:2px solid var(--red)}.key .f::before{border-top-style:dashed}.key .r::before{border-top:10px solid var(--redb);vertical-align:0}</style>
+<section class="card"><div class="top"><div><h2 id="th"></h2><p class="big" id="tb"></p><p class="m" id="ts"></p></div><span class="pill" id="tp"></span></div>
+<div class="tr" id="tr"><svg id="line" role="img" aria-label="선택한 연식의 시세 추이와 전망"></svg><div class="tip" id="tip"></div></div>
+<div class="key m"><span>확인된 시세</span><span class="f">예상</span><span class="r">예상 범위</span></div><p class="m" id="tn" style="margin-top:8px"></p></section>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.y{display:grid;grid-template-columns:52px 1fr 150px;gap:10px;align-items:center;margin-top:13px;font-size:15px}.y div{background:var(--sub);border-radius:5px;height:18px}.y i{display:block;height:100%;background:var(--red);border-radius:5px}.y.g i{background:var(--grn)}.y span:last-child{text-align:right}</style>
+<div class="two"><section class="card"><h2 id="yh"></h2><p class="m">그 해에 빠진 금액과, 새 차 대비 누적 감가율</p><div id="yr"></div>
+<p class="m" id="yn" style="margin-top:14px"></p></section>
+<section class="card sc"><h2 id="sh"></h2><p class="m" id="sn"></p><svg id="sc" role="img" aria-label="주행거리와 매물 가격 산점도"></svg></section></div>
+<style>table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 8px;border-top:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mut);font-size:14px;border:0}th:first-child,td:first-child{text-align:left}td small{display:block;color:var(--mut);font-size:13px}.scroll{overflow-x:auto}</style>
+<section class="card"><h2>연식별 현재 시세와 전망</h2><p class="m">단위 만원 · 괄호 안은 예상 범위 · 연 2만 km 주행 가정</p><div class="scroll"><table><thead><tr><th>연식</th><th>매물</th><th>현재 중간값</th><th>27년 말</th><th>28년 초(3월)</th><th>28년 초 누적 감가</th></tr></thead><tbody id="tb2"></tbody></table></div>
+<p class="m" id="tnote" style="margin-top:10px"></p></section>
+<style>li{margin:6px 0}ul{padding-left:20px;margin:8px 0 0;font-size:15px}a{color:inherit}</style>
+<section class="card"><h2>계산 기준과 한계</h2><ul id="lim"></ul>
+<p class="m" id="src" style="margin-top:12px"></p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('ko-KR'),r10=n=>Math.round(n/10)*10,NOW=2026.98,E=2027.98,S=2028.17;
+let NEW,V,D,C;const old=[-.0919,-.044,-.1259];const g80={
+21:{n:38,now:4610,h:[[2021.83,9750,'새 차'],[2024.27,5200,'2024.4']  ,[2026.15,4512,'2026.2']],r:old,t:'2024년 4월 값은 케이카 시세 4,840만~5,560만원의 가운데 값입니다.'},
+22:{n:33,now:4650,h:[[2022.49,9750,'새 차'],[2023.9,6849,'2023.11'],[2026.15,5223,'2026.2']],r:old,t:'과거 시세가 가장 잘 이어지는 연식이라 기본으로 보여드립니다.'},
+23:{n:12,now:5340,h:[[2023.55,9750,'새 차'],[2026.15,5871,'2026.2']],r:old,t:'2023~2025년 사이 시세는 확인하지 못해 두 시점을 이은 선입니다.'},
+25:{n:5,now:7899,h:[[2025.62,9750,'새 차'],[2026.53,8583,'2026.7']],r:[-.1205,-.0919,-.1625],t:'부분변경 신형이며 매물이 5대뿐이라 오차가 클 수 있습니다.'}};
+const er=[-.0939,-.0763,-.1361],ev9={
+a:{l:'어스 23년식',n:68,now:5215,h:[[2023.66,8700,'새 차'],[2023.9,7952,'2023.11'],[2026.44,5583,'2026.6']],r:er,t:'같은 23년식이라도 6월 등록 23대는 중간값 4,860만원, 7월 이후 45대는 5,570만원으로 차이가 큽니다.'},
+b:{l:'어스 24년식',n:6,now:5400,h:[[2024.15,8700,'새 차'],[2026.44,6021,'2026.6']],r:er,t:'매물이 6대뿐이라 오차가 클 수 있습니다.'},
+c:{l:'GT Line 23년식',n:18,now:5700,h:[[2023.66,8800,'새 차']],r:er,t:'중간 시점의 시세를 확인하지 못해 새 차 가격과 현재를 직선으로 이었습니다.'},
+d:{l:'GT Line 24년식',n:14,now:6200,h:[[2024.43,8800,'새 차']],r:er,t:'중간 시점의 시세를 확인하지 못해 새 차 가격과 현재를 직선으로 이었습니다.'}};
+for(const y in g80)g80[y].l=y+'년식';
+const CARS={
+g80:{name:'제네시스 G80 전기차',V:g80,def:'22',pick:'볼 연식을 고르세요',h:'새 차에서 3년이면 약 42% 빠지고, 그 뒤로는 해마다 9~12%씩 내려갑니다',sub:'제네시스 일렉트리파이드 G80 · 2026년 12월 26일 엔카 매물 92대 기준 · 판매 희망가(호가)',Y:[7600,6390,5660,4980,4440],y0:9750,yp:4,yh:'해마다 얼마나 빠졌나 (22년식 기준)',yn:'확인된 시세 3개 시점 사이를 이어 연 단위로 환산한 값입니다. 5년차(초록)는 예상치입니다.',sh:'1만 km를 더 탈 때마다 약 2.8%씩 내려갑니다',sn:'5천만원짜리라면 약 140만원 · 점 하나가 매물 한 대',tn:'24년식과 26년식은 매물이 2대씩뿐이라 뺐습니다. 25년식은 2024년 9월 부분변경된 신형이라 구형(21~23년식)보다 시세가 한 단계 높습니다.',lb:[['신형 (24년 9월 이후)',50000,8150],['구형 (21~24년식)',100000,5650]],lim:`<li><b>새 차 가격 9,750만원:</b> 매물 설명에 적힌 출고가·추가 옵션 금액 10건의 중간값입니다. 21~23년식 기본가 8,281만원과 비교하면 22년식 감가율은 52%가 아니라 44%입니다. 구매 보조금은 반영하지 않았습니다.</li>
+<li><b>현재 시세:</b> 엔카 161건에서 같은 차의 중복 등록과 리스·렌트를 뺀 92대의 중간값입니다. 호가라서 실제 거래가는 이보다 낮을 수 있습니다.</li>
+<li><b>21~23년식 전망:</b> 매물 가격을 연식과 주행거리로 분석한 결과(1년에 3.6%, 1만 km에 2.8%)를 연 2만 km에 적용해 연 8.8% 하락으로 봤습니다. 범위는 21년식 실제 추이(연 4%)와 22년식 실제 추이(연 12%)입니다.</li>
+<li><b>25년식 전망:</b> 22년식이 비슷한 나이에 보인 속도인 연 11%를 적용했습니다. 매물이 5대뿐이고, 범위의 아래쪽(연 15%)은 가정입니다. 2026년 2월에 7,280만원으로 집계한 자료도 있었지만, 그 뒤 시세와 맞지 않아 그래프에서 뺐습니다.</li>
+<li><b>과거 시세:</b> 출처마다 집계 방식이 달라 흐름만 참고하세요. 보조금, 신차 할인, 배터리 이슈에 따라 전망은 크게 달라질 수 있습니다.</li>`,src:`출처: <a href="https://www.encar.com/ev/ev_carsearchlist.do?carType=ev">엔카</a> · <a href="https://carfinace.co.kr/%EC%A0%9C%EB%84%A4%EC%8B%9C%EC%8A%A4-g80-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EA%B0%80%EA%B2%A9-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EC%8B%9C%EC%84%B8-%EC%A0%95%EB%A6%AC/">carfinace(2023.11)</a> · <a href="https://newautopost.co.kr/close-up-coverage/article/78927/">뉴오토포스트, 케이카 시세(2024.4)</a> · <a href="https://trend10.kr/2025-%EC%A0%9C%EB%84%A4%EC%8B%9C%EC%8A%A4-g80-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EA%B0%80%EA%B2%A9-%EC%A4%91%EA%B3%A0-%EC%8B%9C%EC%84%B8/">trend10(2026.2)</a> · <a href="https://lgeal-agent.bigvalue.ai/dashboard/car/G80/2025">빅밸류(2026.7)</a>`,D:[[25,5824,8450,1],[21,111715,4880,0],[24,8524,8500,1],[22,122649,4490,0],[22,18722,5900,0],[23,70673,4390,0],[22,42927,5790,0],[21,111806,4150,0],[23,53456,5580,0],[21,36295,5599,0],[23,72839,5120,0],[23,93247,5390,0],[26,1551,8250,1],[21,65882,5190,0],[21,44909,5150,0],[22,124740,4240,0],[21,81073,4890,0],[23,89345,4990,0],[22,44873,5899,0],[21,65754,5450,0],[22,86309,4999,0],[21,177743,3899,0],[21,104524,4690,0],[21,115487,4438,0],[22,178944,3940,0],[21,158544,3599,0],[22,29095,5950,0],[22,122098,4353,0],[21,106705,4280,0],[22,146374,3650,0],[21,72078,4300,0],[23,48710,5115,0],[21,100438,4630,0],[24,12340,6950,0],[22,79303,5090,0],[25,40671,7899,1],[22,129503,4190,0],[21,53764,5443,0],[25,38599,7890,1],[23,58581,6290,0],[21,128027,4090,0],[22,36700,5750,0],[22,128329,3799,0],[22,111659,4590,0],[22,177952,3840,0],[22,37391,5390,0],[22,70150,4730,0],[22,120250,4390,0],[22,57920,5550,0],[21,88339,4750,0],[21,148277,3600,0],[21,169334,3949,0],[21,151687,3840,0],[25,18335,8890,1],[21,116216,4340,0],[21,65677,5690,0],[22,62222,4390,0],[21,141011,3720,0],[22,120888,4490,0],[21,78333,5170,0],[21,84646,4370,0],[22,186755,3699,0],[22,35920,5550,0],[23,139302,4650,0],[22,111712,4850,0],[21,140634,3990,0],[22,164559,4499,0],[21,188011,3890,0],[22,51526,5480,0],[22,165481,3890,0],[21,127045,4690,0],[21,133839,4490,0],[23,87254,5290,0],[21,83404,4990,0],[22,56576,5290,0],[21,27593,5640,0],[21,83000,5600,0],[21,69599,5190,0],[22,133984,4099,0],[21,327721,2850,0],[21,200103,3650,0],[23,32318,5890,0],[25,34714,7600,1],[23,31177,5899,0],[21,52426,4890,0],[22,62935,5599,0],[23,22089,6190,0],[26,13119,8499,1],[21,92294,4590,0],[21,68399,4890,0],[22,78787,4650,0],[22,88561,4790,0]]},
+ev9:{name:'기아 EV9',V:ev9,def:'a',pick:'볼 등급과 연식을 고르세요',h:'새 차에서 3년이면 약 38% 빠지고, 그 뒤로는 해마다 9%쯤 내려갈 전망입니다',sub:'기아 EV9 롱레인지 · 2026년 12월 26일 엔카 매물 127대 기준 · 판매 희망가(호가)',Y:[7150,6220,5430,4890,4450],y0:8700,yp:3,yh:'해마다 얼마나 빠졌나 (어스 4WD 23년식 기준)',yn:'확인된 시세 3개 시점 사이를 이어 연 단위로 환산한 값입니다. 4·5년차(초록)는 예상치입니다.',sh:'1만 km를 더 탈 때마다 약 2.3%씩 내려갑니다',sn:'5천만원짜리라면 약 120만원 · 점 하나가 매물 한 대',tn:'어스와 GT Line은 모두 롱레인지 4WD입니다. 2WD·에어 등급과 25·26년식은 매물이 적어 표에서 뺐고, 주행거리 분석에는 포함했습니다.',lb:[['GT Line',84000,6750],['어스·에어',8000,4550]],lim:`<li><b>새 차 가격:</b> 어스 4WD 8,700만원은 매물 설명의 출고가·신차가·옵션 금액 6건의 중간값, GT Line 8,800만원은 2건으로 잡은 추정치입니다. 2023년 출시 기본가(세제혜택 후)는 어스 4WD 8,163만원, GT Line 8,379만원입니다. 구매 보조금은 반영하지 않았습니다.</li>
+<li><b>현재 시세:</b> 엔카 228건에서 같은 차의 중복 등록과 리스·렌트를 뺀 127대를 등급·연식별로 나눈 중간값입니다. 호가라서 실제 거래가는 이보다 낮을 수 있습니다.</li>
+<li><b>전망:</b> 127대를 연식·주행거리·등급으로 분석한 결과(1년에 4.6%, 1만 km에 2.3%)를 연 2만 km에 적용해 연 9.0% 하락으로 봤습니다. 범위의 위쪽은 가격이 유독 낮은 23년 6월식 영향을 걷어낸 연 7.3%, 아래쪽은 23년식 어스의 실제 추이인 연 12.7%입니다.</li>
+<li><b>신차 가격 인하:</b> 2026년형 어스 4WD는 7,689만원으로 출시 때보다 474만원 내렸습니다. 신차가 더 내리면 중고 시세도 전망보다 낮아질 수 있습니다.</li>
+<li><b>과거 시세:</b> 출처마다 집계 방식이 달라 흐름만 참고하세요. 2023년 11월 GT Line 6,710만원은 같은 자료의 어스보다도 낮아 뺐습니다.</li>`,src:`출처: <a href="https://www.encar.com/ev/ev_carsearchlist.do?carType=ev">엔카</a> · <a href="https://carfinace.co.kr/ev9-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EA%B0%80%EA%B2%A9-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EC%8B%9C%EC%84%B8-%EC%A0%95%EB%A6%AC/">carfinace(2023.11)</a> · <a href="https://rentalusedcars.com/kia-ev9-used-car-prices-2023-2025-subsidy-chart/">rentalusedcars(2026.6)</a> · <a href="https://view.nate.com/auto/view/62099/">네이트, 출시가</a> · <a href="https://www.insight.co.kr/news/437448">인사이트, GT Line 출시가</a> · <a href="https://www.dt.co.kr/article/12045268">디지털타임스, 2026년형 가격</a>`,D:[[24,39926,6090,1],[24,76619,5840,1],[24,33537,6589,1],[23,72548,5999,1],[24,56013,5700,1],[23,35942,6430,1],[23,64534,5550,1],[23,76038,5890,1],[24,78776,6299,1],[23,69765,5990,1],[23,123278,5150,1],[23,74000,5699,1],[23,41401,6050,1],[24,51343,6295,1],[23,73381,5670,1],[24,68468,6250,1],[24,61273,6150,1],[26,5958,6800,1],[23,63727,6350,1],[26,12778,7150,1],[23,92916,5600,1],[24,74549,5950,1],[23,66906,5700,1],[23,48905,5680,1],[23,116143,5470,1],[23,64457,6120,1],[24,50509,6590,1],[24,42730,6440,1],[23,119352,5150,1],[24,57175,6250,1],[24,58465,5750,1],[24,93104,5680,1],[23,73031,5650,1],[23,54802,5957,1],[23,47331,5770,0],[23,44065,5680,0],[23,59856,5590,0],[23,27241,6320,0],[23,68385,6090,0],[23,72600,4500,0],[23,19473,6500,0],[23,40676,5790,0],[23,42125,5990,0],[23,48587,6059,0],[23,44535,6190,0],[25,22825,6700,0],[23,34128,6399,0],[23,99671,5390,0],[23,53299,5490,0],[23,91303,4700,0],[23,81305,4780,0],[23,32241,6499,0],[23,110842,5340,0],[23,36804,6490,0],[23,35277,5360,0],[23,74899,4902,0],[23,52625,6355,0],[23,116626,5050,0],[23,123147,4700,0],[23,44302,5999,0],[23,90669,4799,0],[24,99363,4990,0],[23,44733,5899,0],[24,63682,5250,0],[23,84237,5260,0],[23,92530,5290,0],[23,105752,4690,0],[23,88788,4740,0],[23,60259,5570,0],[23,82025,5500,0],[23,82892,4990,0],[23,86750,4750,0],[23,89309,4650,0],[23,67357,5650,0],[23,82186,4850,0],[23,81727,4890,0],[23,79932,5399,0],[23,79839,5450,0],[23,88126,4860,0],[23,61564,5680,0],[23,70043,4590,0],[24,62635,5750,0],[23,82811,4799,0],[23,37122,5690,0],[23,87124,4900,0],[23,87685,4890,0],[24,52263,5550,0],[23,81226,4790,0],[23,84347,4790,0],[23,90138,4900,0],[24,78866,4890,0],[23,83004,5180,0],[23,121673,4950,0],[23,92691,4880,0],[23,150447,4349,0],[23,86141,5380,0],[23,41830,6490,0],[23,102661,4990,0],[23,89515,5080,0],[23,47908,5599,0],[23,90871,5110,0],[23,54467,5620,0],[23,90939,4870,0],[23,74500,5250,0],[23,73635,5050,0],[23,88579,4820,0],[24,31690,6290,0],[23,202257,4290,0],[23,92376,4850,0],[23,58458,5280,0],[24,94387,4790,0],[23,48748,5500,0],[23,54604,5390,0],[23,79081,5549,0],[23,72641,4650,0],[23,116483,5099,0],[23,57321,5390,0],[23,62343,5399,0],[23,41841,5670,0],[23,158828,4390,0],[23,79247,4650,0],[23,63937,5370,0],[23,38374,5230,0],[24,98215,4990,0],[24,69000,5148,0],[23,47182,5170,0],[23,43257,5250,0]]}};
+for(const c of Object.values(CARS))for(const v of Object.values(c.V))v.at=(t,i=0)=>r10(v.now*Math.exp(v.r[i]*(t-NOW)));
+const cut=(p,n=NEW)=>Math.round((1-p/n)*100);
+const ring=(p,c)=>`<svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="27" fill="none" stroke="var(--sub)" stroke-width="8"/><circle cx="33" cy="33" r="27" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${1.696*p} 170" transform="rotate(-90 33 33)"/></svg>`;
+let cur;
+const mode=m=>{document.documentElement.dataset.mode=m;$('mode').textContent=m==='dark'?'밝게':'어둡게'};
+let saved='light';try{saved=localStorage.getItem('mode')||'light'}catch(e){}mode(saved);
+$('mode').addEventListener('click',()=>{const m=document.documentElement.dataset.mode==='dark'?'light':'dark';mode(m);try{localStorage.setItem('mode',m)}catch(e){}});
+$('cars').innerHTML=Object.keys(CARS).map(k=>`<button type="button" id="car-${k}">${CARS[k].name}</button>`).join('');
+const path=p=>{const n=p.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(p[i+1][1]-p[i][1])/(p[i+1][0]-p[i][0]);m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
+let s=`M${p[0]}`;for(let i=0;i<n-1;i++){const h=(p[i+1][0]-p[i][0])/3;s+=`C${p[i][0]+h},${p[i][1]+m[i]*h} ${p[i+1][0]-h},${p[i+1][1]-m[i+1]*h} ${p[i+1]}`}return s};
+let hit=[];
+function line(){const v=V[cur],w=$('line').clientWidth,sm=w<560,H=sm?300:330,L=8,R=sm?30:44,T=34,B=H-30,t0=v.h[0][0],X=t=>L+(t-t0)/(S-t0)*(w-L-R),Y=p=>T+(10000-p)/7000*(B-T);
+const a=[...v.h,[NOW,v.now,'현재']],b=[[NOW,v.now],[E,v.at(E),'27년 말 예상'],[S,v.at(S),'28년 3월 예상']],xy=q=>q.map(d=>[X(d[0]),Y(d[1])]),pa=path(xy(a));
+const up=[NOW,E,S].map(t=>[X(t),Y(v.at(t,1))]),dn=[S,E,NOW].map(t=>[X(t),Y(v.at(t,2))]);
+let s=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".34"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient></defs>`;
+for(const g of[4000,6000,8000])s+=`<line x1="${L}" x2="${w}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text x="${w}" y="${Y(g)-5}" text-anchor="end">${g/1000}천만</text>`;
+s+=`<path d="${pa}L${X(NOW)},${B}L${X(t0)},${B}Z" fill="url(#gr)"/><path d="M${up.join('L')}L${dn.join('L')}Z" fill="var(--redb)"/><path d="${pa}" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M${xy(b).join('L')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="${X(NOW)}" x2="${X(NOW)}" y1="${Y(v.now)}" y2="${B}" stroke="var(--mut)" stroke-dasharray="2 4"/>`;
+hit=[...a,...b.slice(1)].map(d=>[X(d[0]),Y(d[1]),d[2],d[1]]);
+hit.forEach((h,i)=>{const last=i==hit.length-1,e=i==hit.length-2;s+=`<circle cx="${h[0]}" cy="${h[1]}" r="5.5" fill="var(--${i>=a.length?'card':'red'})" stroke="var(--${i>=a.length?'red':'card'})" stroke-width="2"/>`;
+if(!last)s+=`<text class="v" x="${i?h[0]:L}" y="${e?h[1]+30:h[1]-13}" text-anchor="${!i?"start":e&&sm?"end":"middle"}">${f(h[3])}</text>`});
+const min=Math.ceil(t0);for(let y=min;y<=2028;y++)if(X(y)<w-24&&!(sm&&(2028-y)%2))s+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
+$('line').setAttribute('height',H);$('line').innerHTML=s}
+function tip(e){const b=$('line').getBoundingClientRect(),x=e.clientX-b.left,h=hit.reduce((m,q)=>Math.abs(q[0]-x)<Math.abs(m[0]-x)?q:m),t=$('tip');t.innerHTML=`${h[2]}<br><b>${f(h[3])}만원</b> · 새 차 대비 ${h[3]==NEW?0:'-'+cut(h[3])}%`;t.style.opacity=1;t.style.left=Math.max(85,Math.min(b.width-85,h[0]))+'px';t.style.top=Math.max(62,h[1])+'px'}
+$('line').addEventListener('pointermove',tip);$('line').addEventListener('pointerdown',tip);$('line').addEventListener('pointerleave',()=>$('tip').style.opacity=0);
+function show(){const v=V[cur];NEW=v.h[0][1];const e=v.at(E),s=v.at(S),k=100-cut(v.now);
+for(const y in V)$('y'+y).setAttribute('aria-pressed',y===cur);
+const c=(h,p,col,x)=>`<div class="card"><h2>${h}</h2><div class="ring">${ring(100-cut(p),col)}<div><b>${f(p)}</b><div class="m">만원</div></div></div><p class="m">${x}</p></div>`;
+$('k').innerHTML=`<div class="card"><h2>${v.l} 현재 시세</h2><p class="big">${f(v.now)} <span class="u">만원</span></p><p class="m">새 차 ${f(NEW)}만원에서 ${f(NEW-v.now)}만원 하락</p><div class="bar"><i style="width:${100-k}%;background:var(--red)"></i><i style="width:${k}%;background:var(--grn)"></i></div><div class="top m"><span>감가 ${100-k}%</span><span>남은 가치 ${k}%</span></div></div>`
++c('27년 말 예상',e,'var(--red)',`지금보다 -${f(v.now-e)}만원`)+c('28년 초 예상',s,'var(--red)',`지금보다 -${f(v.now-s)}만원`)
++`<div class="card" style="background:var(--indb)"><h2>앞으로 1년</h2><div class="ring">${ring((1-Math.exp(v.r[0]))*100,'var(--ind)')}<div><b>-${Math.round((1-Math.exp(v.r[0]))*100)}%</b><div class="m">연간 하락률</div></div></div><p class="m">한 달에 약 ${Math.round((v.now-e)/12)}만원</p></div>`;
+$('th').textContent=`${v.l} 시세 추이와 전망`;$('tb').innerHTML=`${f(s)} <span class="u">만원 (28년 초)</span>`;$('ts').textContent=`새 차 ${f(NEW)} → 현재 ${f(v.now)} → 27년 말 ${f(e)}`;$('tp').innerHTML=`<b>▼ ${cut(s)}%</b> 28년 초, 새 차 대비`;$('tn').textContent=v.t;line()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.id.slice(1);show()}});
+function car(k){C=CARS[k];V=C.V;D=C.D;cur=C.def;for(const q in CARS)$('car-'+q).setAttribute('aria-pressed',q===k);
+$('tabs').innerHTML=Object.keys(V).map(y=>`<button type="button" id="y${y}">${V[y].l}</button>`).join('');
+for(const[i,t]of[['h1',C.h],['sub',C.sub],['pick',C.pick],['yh',C.yh],['yn',C.yn],['sh',C.sh],['sn',C.sn],['tnote',C.tn]])$(i).textContent=t;$('lim').innerHTML=C.lim;$('src').innerHTML=C.src;
+const Y=C.Y;$('yr').innerHTML=Y.map((p,i)=>{const d=(i?Y[i-1]:C.y0)-p;return`<div class="y ${i>=C.yp?'g':''}"><span>${i+1}년차</span><div><i style="width:${d/(C.y0-Y[0])*100}%"></i></div><span><b>-${f(d)}만</b> <span class="m">누적 ${cut(p,C.y0)}%</span></span></div>`}).join('');
+$('tb2').innerHTML=Object.values(V).map(v=>{const n=v.h[0][1];return`<tr><td><b>${v.l}</b></td><td>${v.n}대</td><td><b>${f(v.now)}</b><small>새 차 대비 -${cut(v.now,n)}%</small></td>${[E,S].map(t=>`<td><b>${f(v.at(t))}</b><small>(${f(v.at(t,2))}~${f(v.at(t,1))})</small></td>`).join('')}<td>-${cut(v.at(S),n)}%</td></tr>`}).join('');show();sc()}
+function sc(){const w=$('sc').clientWidth,H=270,X=k=>34+k/230000*(w-44),Y=p=>14+(9200-p)/6200*(H-54);let s='';
+for(const g of[4000,6000,8000])s+=`<line x1="34" x2="${w}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text x="0" y="${Y(g)+4}">${g/1000}천</text>`;
+for(const k of[0,5,10,15,20])s+=`<text x="${X(k*1e4)}" y="${H-20}" text-anchor="middle">${k?k+'만':0}</text>`;s+=`<text x="${w}" y="${H-2}" text-anchor="end">주행거리(km) · 가격(만원)</text>`;
+for(const[y,k,p,g]of D)if(k<230000)s+=`<circle cx="${X(k)}" cy="${Y(p)}" r="4.5" fill="var(--${g?'ind':'red'})" stroke="var(--card)"><title>${y}년식 · ${f(k)}km · ${f(p)}만원</title></circle>`;
+for(const[t,k,p]of C.lb)s+=`<text class="v" x="${X(k)}" y="${Y(p)}">${t}</text>`;$('sc').setAttribute('height',H);$('sc').innerHTML=s}
+const route=()=>car(CARS[location.hash.slice(1)]?location.hash.slice(1):'g80');
+$('cars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.id.slice(4);car(k);location.hash=k}});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(CARS[k]&&CARS[k]!==C)car(k)});route();const ro=new ResizeObserver(()=>{line();sc()});ro.observe($('line'));
+}</script></body></html>
